@@ -983,6 +983,97 @@
     #libraryView .lib-add-plus{width:36px;height:36px;font-size:20px}
     #libraryView .lib-add-copy strong{font-size:14px}
   }
+  /* 封面舞台与个人摘句 */
+  #shelfAtmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;background:#171613;transition:opacity .55s}
+  #shelfAtmosphere>.shelf-color-a,#shelfAtmosphere>.shelf-color-b{position:absolute;width:85vw;height:85vh;filter:blur(80px);border-radius:50%;transition:background-color 1.1s,opacity .55s;z-index:1}
+  #shelfAtmosphere::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#080a0d35,#080a0d55 55%,#080a0dc9);pointer-events:none}
+  #shelfAtmosphere .shelf-image{position:absolute;inset:-12%;background-position:center;background-size:cover;filter:blur(64px) saturate(1.25);opacity:0;transition:opacity 1.1s ease;transform:scale(1.08)}
+  #shelfAtmosphere.is-dragging>div{transition:none}
+  .shelf-color-a{left:-22vw;top:-30vh;background:var(--shelf-a,#4d4439);opacity:.7}
+  .shelf-color-b{right:-32vw;top:10vh;background:var(--shelf-b,#27292b);opacity:.5}
+  body.reader-open #shelfAtmosphere{opacity:.16}
+  #libraryView{background:transparent;--shelf-highlight:#dfc7ac;--shelf-text:#f1e9df;--shelf-muted:#baafa4}
+  #libraryView .lib-header{background:linear-gradient(#17161388,transparent);backdrop-filter:blur(18px);padding:25px 5%;gap:15px}
+  #libraryView .lib-header h1{font:26px Georgia,serif;letter-spacing:-1px;color:var(--shelf-text)}
+  #libraryView .lib-header h1 span{color:inherit;font-style:italic}
+  #libraryView .lib-header .btn-import,#libraryView .lib-header .btn-app-settings{color:var(--shelf-text);border-color:#ffffff25;background:#ffffff07;min-height:40px}
+  .shelf-stage{max-width:1120px;margin:auto;padding:20px 40px 58px;display:grid;grid-template-columns:minmax(60px,1fr) minmax(0,560px) minmax(60px,1fr);gap:30px;align-items:center;touch-action:pan-y}
+  .shelf-quote{grid-column:1/-1;max-width:620px;justify-self:center;text-align:center;margin:0 0 22px}
+  .shelf-quote-line{display:flex;align-items:center;justify-content:center;gap:16px}
+  .shelf-quote-line>span{font:44px Georgia,serif;color:var(--shelf-highlight);opacity:.8}
+  .shelf-quote p{font:20px/1.9 'Songti SC','STSong','SimSun',serif;letter-spacing:2px;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:balance}
+  .shelf-quote p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .shelf-quote cite{display:block;margin-top:10px;font-size:11px;letter-spacing:2px;font-style:normal;color:var(--shelf-muted)}
+  .shelf-focus{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);align-items:center;gap:34px;min-width:0}
+  .shelf-cover{display:block;width:100%;aspect-ratio:2/3;position:relative;box-shadow:10px 22px 40px #0006;border-radius:3px;overflow:hidden;background:#24231f;transition:transform .4s}
+  .shelf-cover img{width:100%;height:100%;object-fit:contain;display:block}
+  .shelf-cover .cover-ph{width:100%;height:100%;display:flex;justify-content:center;align-items:center;padding:20px;text-align:center;font:26px/1.6 'SimSun',serif;color:#e3ddd0;overflow-wrap:anywhere}
+  .shelf-detail{min-width:0}
+  .shelf-focus.shelf-entering{animation:shelfBookEnter .65s cubic-bezier(.22,.7,.3,1) both}
+  .shelf-quote.shelf-entering{animation:shelfQuoteEnter .6s ease both}
+  @keyframes shelfBookEnter{from{opacity:.3;transform:translateX(var(--shelf-entry,36px)) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes shelfQuoteEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .shelf-detail h2{font:30px/1.5 'Songti SC','STSong','SimSun',serif;letter-spacing:2px;overflow-wrap:anywhere}
+  .shelf-author{font-size:12px;color:var(--shelf-muted);margin:12px 0 30px}
+  .shelf-progress-label{display:flex;gap:14px;justify-content:space-between;font-size:11px;color:var(--shelf-muted)}
+  .shelf-chapter{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .shelf-progress{height:2px;background:#ffffff20;margin:10px 0 24px}
+  .shelf-progress span{display:block;height:100%;background:var(--shelf-highlight)}
+  .shelf-read{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;border:0;border-radius:4px;padding:12px 16px;background:var(--shelf-highlight);color:#24221e;font-size:13px;cursor:pointer}
+  .shelf-neighbor{border:0;background:transparent;min-width:0;width:90px;justify-self:center;opacity:.5;transform:rotate(-7deg);cursor:pointer;transition:opacity .3s,transform .3s}
+  .shelf-neighbor.next{transform:rotate(7deg)}
+  .shelf-neighbor:hover{opacity:.9;transform:rotate(0)}
+  .shelf-neighbor .cover-ph{font-size:15px;padding:8px}
+  .shelf-neighbor-title{display:block;margin-top:14px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--shelf-muted)}
+  .shelf-catalog{max-width:1120px;padding:0 40px 50px;margin:auto}
+  .shelf-catalog-head{border-top:1px solid #ffffff18;padding-top:25px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}
+  .shelf-catalog-head h2{font-size:14px;font-weight:400;letter-spacing:1px}
+  .shelf-catalog-head small{color:var(--shelf-muted);font-size:11px}
+  .shelf-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:26px}
+  .shelf-item{position:relative;min-width:0}
+  .shelf-select{border:0;background:transparent;text-align:left;color:inherit;cursor:pointer;display:flex;align-items:center;gap:16px;width:100%;padding:0 22px 0 0;min-height:90px}
+  .shelf-select[aria-pressed=true] .shelf-item-title{color:var(--shelf-highlight)}
+  .shelf-select .shelf-cover{width:60px;flex-shrink:0;box-shadow:3px 6px 12px #0005}
+  .shelf-select .cover-ph{font-size:13px;padding:6px}
+  .shelf-item-meta{min-width:0;display:grid;gap:8px}
+  .shelf-item-title{font-size:13px;font-weight:400;overflow-wrap:anywhere}
+  .shelf-item-meta small{font-size:11px;color:var(--shelf-muted)}
+  .shelf-delete{position:absolute;right:0;top:0;background:transparent;border:0;color:var(--shelf-muted);font-size:19px;padding:6px;cursor:pointer}
+  #quoteAction[hidden],.shelf-quote[hidden]{display:none}
+  #quoteAction{position:fixed;z-index:15;left:50%;bottom:100px;transform:translateX(-50%);width:min(540px,calc(100% - 32px));display:flex;align-items:center;gap:10px;border:1px solid var(--control-border);border-radius:12px;padding:12px;background:var(--panel-bg);color:var(--text);box-shadow:0 8px 35px #0005}
+  #quoteSelectionText{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:14px/1.7 'SimSun',serif}
+  #quoteAction button{flex-shrink:0;min-height:44px;padding:8px 12px;border-radius:6px;border:1px solid var(--control-border);background:var(--control-bg);color:var(--heading);cursor:pointer}
+  body.reader-opening .shelf-focus>.shelf-cover{transform:scale(1.06)}
+  #libraryView button:focus-visible{outline:2px solid var(--shelf-highlight);outline-offset:4px}
+  #epubViewer{inset:58px max(18px,calc((100vw - 980px)/2)) 82px}
+  @media(max-width:768px){
+    #libraryView .lib-header{padding:20px;gap:10px}
+    #libraryView .lib-header h1{font-size:22px;white-space:nowrap}
+    #libraryView .lib-header .btn-import,#libraryView .lib-header .btn-app-settings{padding:8px 11px;font-size:12px}
+    .shelf-stage{grid-template-columns:32px minmax(0,1fr) 32px;gap:12px;padding:22px 18px 38px;overflow:hidden}
+    .shelf-focus{display:flex;flex-direction:column;gap:25px}
+    .shelf-focus>.shelf-cover{width:min(190px,100%)}
+    .shelf-detail{width:100%;max-width:320px;text-align:center}
+    .shelf-detail h2{font-size:27px}
+    .shelf-author{margin:9px 0 20px}
+    .shelf-quote{margin-bottom:18px}
+    .shelf-quote p{font-size:16px;letter-spacing:1px;line-height:1.9}
+    .shelf-quote-line{gap:7px}
+    .shelf-quote-line>span{font-size:32px}
+    .shelf-neighbor{width:70px;align-self:start;margin-top:75px}
+    .shelf-neighbor.previous{justify-self:end;transform:rotate(-8deg) translateX(-10px)}
+    .shelf-neighbor.next{justify-self:start;transform:rotate(8deg) translateX(10px)}
+    .shelf-neighbor-title{display:none}
+    .shelf-catalog{padding:0 24px 40px}
+    .shelf-books{grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:24px}
+    .shelf-delete{min-width:44px;min-height:44px}
+    .shelf-select{padding-right:44px}
+    #epubViewer{inset:54px 10px 78px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #libraryView,#readerView,#shelfAtmosphere,#shelfAtmosphere>div,.shelf-cover,.shelf-neighbor,.shelf-focus,.shelf-quote{transition:none!important;animation:none!important;transform:none!important}
+    #readerView{filter:none}
+  }
 </style>
 </head>
 <body>
@@ -1016,6 +1107,7 @@
 </div>
 
 <canvas id="bgCanvas"></canvas>
+<div id="shelfAtmosphere" aria-hidden="true"><div class="shelf-image"></div><div class="shelf-image"></div><div class="shelf-color-a"></div><div class="shelf-color-b"></div></div>
 <div id="brightnessOverlay"></div>
 <div id="vignetteOverlay"></div>
 
@@ -1119,6 +1211,7 @@
 
 <!-- 阅读器 -->
 <div id="readerView">
+  <div id="quoteAction" hidden><span id="quoteSelectionText"></span><button id="btnSaveQuote" type="button">设为封面摘句</button><button id="btnCancelQuote" type="button" aria-label="取消摘句">×</button></div>
   <div id="epubViewer"></div>
   <canvas id="pdfCanvas"></canvas>
   <div id="slideViewer"></div>
@@ -1276,9 +1369,14 @@ if(typeof pdfjsLib !== 'undefined')
   let hideTimer = null;
   let libFeatured = null;
   let readerCleanupTimer = null;
+  let readerOpening = false;
+  let readerClosing = false;
+  let libraryScrollTop = 0;
+  let selectedQuote = null;
+  const pendingReadingSaves = new Set();
   const DB_NAME = 'echo-books', STORE = 'books';
   const CONTACT_EMAIL = 'y011210hx@163.com';
-  const appMeta = { version:'1.1.0', build:'22' };
+  const appMeta = { version:'1.1.0', build:'24' };
   let profileName = (localStorage.getItem('echo-profile-name') || '阅读者').slice(0, 18);
   let bootHideTimer = null;
   let appSettingsReturnFocus = null;
@@ -1317,6 +1415,36 @@ if(typeof pdfjsLib !== 'undefined')
   function dbGetAll(){return new Promise((res,rej)=>{const t=db.transaction(STORE,'readonly');const r=t.objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=rej;})}
   function dbGet(id){return new Promise((res,rej)=>{const t=db.transaction(STORE,'readonly');const r=t.objectStore(STORE).get(id);r.onsuccess=()=>res(r.result);r.onerror=rej;})}
   function dbDelete(id){return new Promise((res,rej)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=res;t.onerror=rej;})}
+  // 在同一事务中读取并更新，避免翻页把刚保存的摘句覆盖。
+  function dbUpdate(id, fields){
+    return new Promise((resolve, reject)=>{
+      const transaction = db.transaction(STORE, 'readwrite');
+      const store = transaction.objectStore(STORE);
+      const request = store.get(id);
+      let updated = null;
+      request.onsuccess = ()=>{
+        if(!request.result) return;
+        updated = Object.assign(request.result, fields);
+        store.put(updated);
+      };
+      transaction.oncomplete = ()=>resolve(updated);
+      transaction.onerror = ()=>reject(transaction.error);
+      transaction.onabort = ()=>reject(transaction.error);
+    });
+  }
+  function saveReadingProgress(stored){
+    const save = dbUpdate(stored.id, {
+      position: stored.position, progress: stored.progress,
+      chapter: document.getElementById('readerChapter').textContent,
+      lastReadAt: Date.now(), started: true
+    });
+    pendingReadingSaves.add(save);
+    save.then(()=>pendingReadingSaves.delete(save), ()=>{
+      pendingReadingSaves.delete(save);
+      showToast('阅读位置保存失败，请检查设备存储空间');
+    });
+    return save;
+  }
 
   // ============================================================
   //  文件类型检测
@@ -1380,6 +1508,8 @@ if(typeof pdfjsLib !== 'undefined')
         type, title: meta.title, author: meta.author || '未知作者',
         cover: meta.cover, data: buf,
         hueData: meta.hueData || null,
+        autoQuote: meta.autoQuote || null,
+        autoQuoteVersion: meta.autoQuoteVersion || 0,
         progress: 0, position: null, addedAt: Date.now()
       };
       await dbPut(book);
@@ -1407,7 +1537,8 @@ if(typeof pdfjsLib !== 'undefined')
     }catch(e){ console.log('[epub] no cover:', e.message); }
     tmp.destroy();
     const hueData = cover ? await extractCoverHue(cover) : null;
-    return { title: meta.title || '未知书名', author: meta.creator || '', cover, hueData };
+    const autoQuote = await extractEpubQuote(buf).catch(()=>null);
+    return { title: meta.title || '未知书名', author: meta.creator || '', cover, hueData, autoQuote, autoQuoteVersion:1 };
   }
 
   // ---- PDF 元数据 ----
@@ -1489,15 +1620,32 @@ if(typeof pdfjsLib !== 'undefined')
       img.onload = () => {
         try{
           const c = document.createElement('canvas');
-          c.width = 8; c.height = 8;
+          c.width = 16; c.height = 16;
           const ctx = c.getContext('2d');
-          ctx.drawImage(img, 0, 0, 8, 8);
-          const d = ctx.getImageData(0, 0, 8, 8).data;
+          ctx.drawImage(img, 0, 0, 16, 16);
+          const d = ctx.getImageData(0, 0, 16, 16).data;
           let r=0, g=0, b=0, n=0;
           for(let i=0;i<d.length;i+=4){ r+=d[i]; g+=d[i+1]; b+=d[i+2]; n++; }
           r=Math.round(r/n); g=Math.round(g/n); b=Math.round(b/n);
           const hsl = rgbToHsl(r,g,b);
-          resolve({ hue: hsl[0], sat: hsl[1], light: hsl[2] });
+          const palette = [];
+          for(const region of [[0,0,16,8],[0,8,16,8]]){
+            const pixels = ctx.getImageData(...region).data;
+            const groups = new Map();
+            for(let i=0;i<pixels.length;i+=4){
+              const color = rgbToHsl(pixels[i],pixels[i+1],pixels[i+2]);
+              if(color[2]<.08 || color[2]>.94) continue;
+              const key = color[1]<.1 ? 'gray' : Math.floor(color[0]/30);
+              const group = groups.get(key) || {red:0,green:0,blue:0,count:0,weight:0};
+              group.red+=pixels[i];group.green+=pixels[i+1];group.blue+=pixels[i+2];
+              group.count++;group.weight+=.3+color[1];
+              groups.set(key,group);
+            }
+            const dominant = [...groups.values()].sort((a,b)=>b.weight-a.weight)[0];
+            const color = dominant ? rgbToHsl(dominant.red/dominant.count,dominant.green/dominant.count,dominant.blue/dominant.count) : hsl;
+            palette.push(`hsl(${color[0]},${Math.min(85,color[1]*110)}%,${Math.min(42,Math.max(22,color[2]*65))}%)`);
+          }
+          resolve({ hue: hsl[0], sat: hsl[1], light: hsl[2], palette, paletteVersion:2 });
         }catch(e){ resolve(null); }
       };
       img.onerror = () => resolve(null);
@@ -1515,6 +1663,99 @@ if(typeof pdfjsLib !== 'undefined')
       h*=60;
     }
     return [h,s,l];
+  }
+
+  function chooseBookQuote(paragraphs,sourceHref=''){
+    const candidates = [];
+    for(const paragraph of paragraphs){
+      const text = paragraph.replace(/\s+/g,' ').trim();
+      if(/ISBN|版权所有|电子书|公众号|下载地址|制作组|版权声明|扫描二维码|https?:\/\//i.test(text)) continue;
+      const sentences = text.match(/[^。！？!?；;\n]+[。！？!?；;]/g) || [text];
+      for(const sentence of sentences){
+        const excerpt = sentence.trim().replace(/^[“”「」『』]+|[“”「」『』]+$/g,'');
+        if(excerpt.length<16 || excerpt.length>68 || !/[a-zA-Z\u3400-\u9fff]/.test(excerpt)) continue;
+        const insight = (excerpt.match(/人生|世界|世间|人心|命运|岁月|时光|孤独|自由|勇气|希望|相信|幸福|失去|得到|选择|成长|生命|未来|过去|梦想|真正|永远|从来|因为|只有|即使|总是/g) || []).length;
+        candidates.push({text:excerpt,sourceHref,score:insight*8-Math.abs(excerpt.length-34)*.08});
+      }
+    }
+    candidates.sort((a,b)=>b.score-a.score);
+    const best = candidates[0];
+    return best ? {text:best.text,sourceHref:best.sourceHref} : null;
+  }
+  async function extractEpubQuote(data){
+    const zip = await JSZip.loadAsync(data.slice(0));
+    const parser = new DOMParser();
+    const container = zip.file('META-INF/container.xml');
+    if(!container) return null;
+    const root = parser.parseFromString(await container.async('string'),'application/xml');
+    const packagePath = root.getElementsByTagNameNS('*','rootfile')[0]?.getAttribute('full-path');
+    const packageFile = packagePath && zip.file(packagePath);
+    if(!packageFile) return null;
+    const opf = parser.parseFromString(await packageFile.async('string'),'application/xml');
+    const manifest = new Map([...opf.getElementsByTagNameNS('*','item')].map(item=>[item.getAttribute('id'),item]));
+    const quotes = [];
+    let inspected = 0;
+    for(const ref of opf.getElementsByTagNameNS('*','itemref')){
+      const item = manifest.get(ref.getAttribute('idref'));
+      if(!item || ref.getAttribute('linear')==='no' || item.getAttribute('properties')?.includes('nav')) continue;
+      const href = item.getAttribute('href');
+      if(!href || /(?:^|\/)(?:cover|toc|nav|copyright|titlepage)[^/]*$/i.test(href)) continue;
+      const filepath = decodeURIComponent(new URL(href,'https://epub.local/'+packagePath).pathname.slice(1));
+      const file = zip.file(filepath);
+      if(!file) continue;
+      const doc = parser.parseFromString(await file.async('string'),'text/html');
+      doc.querySelectorAll('script,style,nav').forEach(node=>node.remove());
+      const quote = chooseBookQuote([...doc.querySelectorAll('p')].slice(0,300).map(node=>node.textContent),href);
+      if(quote) quotes.push(quote);
+      if(++inspected>=8) break;
+    }
+    const best = chooseBookQuote(quotes.map(quote=>quote.text));
+    return quotes.find(quote=>quote.text===best?.text) || quotes[0] || null;
+  }
+  const presentationJobs = new Map();
+  async function prepareBookPresentation(book){
+    if(presentationJobs.has(book.id)){
+      await presentationJobs.get(book.id).catch(()=>{});
+      return;
+    }
+    const needsPalette = book.cover && book.hueData?.paletteVersion !== 2;
+    const needsQuote = !book.coverQuote?.text && !book.autoQuoteVersion;
+    if(!needsPalette && !needsQuote) return;
+    const job = (async()=>{
+      const fields = {};
+      if(needsPalette) fields.hueData = await extractCoverHue(book.cover);
+      if(needsQuote){
+        let quote = null;
+        if(book.type === 'epub') quote = await extractEpubQuote(book.data);
+        else if(book.type === 'pdf'){
+          const pdf = await pdfjsLib.getDocument({data:book.data.slice(0)}).promise;
+          try{
+            const paragraphs = [];
+            for(let index=1;index<=Math.min(5,pdf.numPages);index++) paragraphs.push(await extractPdfPageText(await pdf.getPage(index)));
+            quote = chooseBookQuote(paragraphs);
+          }finally{await pdf.destroy();}
+        }else if(book.type === 'docx') quote = chooseBookQuote((await parseDocx(book.data)).map(paragraph=>paragraph.text));
+        else if(book.type === 'pptx') quote = chooseBookQuote((await parsePptxSlides(book.data)).flat());
+        fields.autoQuote = quote;
+        fields.autoQuoteVersion = 1;
+      }
+      const updated = await dbUpdate(book.id,fields);
+      if(!updated) return;
+      Object.assign(book,fields);
+      if(libFeatured?.id === book.id){
+        Object.assign(libFeatured,fields);
+        const stage = document.querySelector('.shelf-stage');
+        if(stage){
+          const text = libFeatured.coverQuote?.text || libFeatured.autoQuote?.text;
+          stage.querySelector('.shelf-quote').hidden = !text;
+          stage.querySelector('.shelf-quote p').textContent = text || '';
+          setLibHue(libFeatured);
+        }
+      }
+    })();
+    presentationJobs.set(book.id,job);
+    try{await job;}catch(error){console.warn('[shelf] presentation unavailable',error);}
+    finally{presentationJobs.delete(book.id);}
   }
 
   // ============================================================
@@ -1622,7 +1863,7 @@ if(typeof pdfjsLib !== 'undefined')
     });
     document.getElementById('tocTitle').textContent = '目录';
     stored.progress = 1; stored.position = 0;
-    await dbPut(stored);
+    await saveReadingProgress(stored);
   }
 
   function renderPptxSlide(texts, index, total){
@@ -1647,113 +1888,163 @@ if(typeof pdfjsLib !== 'undefined')
   // ============================================================
   //  书架渲染 — Folia 封面拼贴
   // ============================================================
-  async function refreshLibrary(){
+  let libraryBooks = [];
+  let libraryRefreshId = 0;
+  let tileIndex = 0;
+  function bookCover(book){
+    const content = book.cover
+      ? `<img src="${esc(book.cover)}" alt="${esc(book.title)}封面" draggable="false">`
+      : `<span class="cover-ph" style="background:${placeholderBg(book.title)}">${esc(book.title)}</span>`;
+    return `<span class="shelf-cover">${content}</span>`;
+  }
+  async function refreshLibrary(preferredId){
+    const refreshId = ++libraryRefreshId;
     const books = await dbGetAll();
-    books.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+    if(refreshId !== libraryRefreshId) return;
+    books.sort((a,b)=>(b.lastReadAt || 0)-(a.lastReadAt || 0) || (b.addedAt || 0)-(a.addedAt || 0));
+    libraryBooks = books;
     const empty = document.getElementById('libEmpty');
     const sections = document.getElementById('libSections');
-    sections.innerHTML = '';
-    empty.style.display = 'none';
-    tileIndex = 0;
-    if(!books.length){ empty.style.display='flex'; libHue = null; libFeatured = null; return; }
-
-    // 用户选定的大图优先；否则使用在读或最近加入的书。
-    const selectedId = localStorage.getItem('echo-featured-book');
-    const featured = books.find(b => b.id === selectedId) ||
-      books.find(b => b.progress > 0) || books[0];
-    libFeatured = featured;
-    const ordered = [featured, ...books.filter(b => b.id !== featured.id)];
-    const sec = document.createElement('div');
-    sec.className = 'lib-section';
-    const wall = document.createElement('div');
-    wall.className = 'lib-wall';
-    if(books.length < 5){
-      wall.classList.add('sparse', 'count-' + books.length);
+    sections.replaceChildren();
+    empty.style.display = books.length ? 'none' : 'flex';
+    if(!books.length){
+      libFeatured = null;
+      libHue = null;
+      document.body.style.setProperty('--shelf-a','#4d4439');
+      document.body.style.setProperty('--shelf-b','#27292b');
+      document.querySelectorAll('.shelf-image').forEach(layer=>layer.style.opacity='0');
+      return;
     }
-    ordered.forEach((book, index) => wall.appendChild(renderTile(book, index, index === 0)));
-    if(books.length < 5) wall.appendChild(renderAddTile());
-    sec.appendChild(wall);
-    sections.appendChild(sec);
-    setLibHue(featured);
-    empty.style.display = 'none';
+    libFeatured = books.find(book=>book.id === preferredId) || books[0];
+    const catalog = document.createElement('section');
+    catalog.className = 'shelf-catalog';
+    catalog.innerHTML = `<header class="shelf-catalog-head"><h2>我的书架 · ${books.length}</h2><small>最近阅读</small></header><div class="shelf-books"></div>`;
+    const grid = catalog.querySelector('.shelf-books');
+    books.forEach(book=>grid.appendChild(renderTile(book)));
+    sections.appendChild(catalog);
+    renderShelfStage();
   }
-
-  let tileIndex = 0;
-  const TILE_SIZES = ['tile-s1','tile-s2','tile-s3','tile-s4','tile-s5'];
-  function renderTile(b, index, featured){
-    const el = document.createElement('div');
-    el.className = 'lib-tile slot-' + index + ' ' +
-      (featured ? 'featured' : TILE_SIZES[index % TILE_SIZES.length]);
-    el.style.animationDelay = (Math.min(tileIndex++, 18) * 30) + 'ms';
-    const cover = b.cover
-      ? `<img src="${b.cover}" alt="${esc(b.title)}">`
-      : `<div class="cover-ph" style="background:${placeholderBg(b.title)}">${esc(b.title)}</div>`;
-    const status = featured ? ((b.progress || 0) > 0 ? '继续阅读' : '最近加入') : '';
-    el.innerHTML = `
-      <div class="tile-cover">
-        ${cover}
-        <div class="tile-shade"></div>
-        <span class="badge ${b.type}">${b.type}</span>
-        <span class="tile-order">${String(index + 1).padStart(2,'0')}</span>
-        ${b.progress>0 ? `<div class="pbar"><div style="width:${(b.progress*100).toFixed(0)}%"></div></div>`:''}
-        ${featured ? '' : `<button class="set-featured" title="将这本书设为大图" aria-label="将《${esc(b.title)}》设为大图">⤢</button>`}
-        <button class="del" data-id="${b.id}">&times;</button>
-        <div class="tile-meta">
-          ${status ? `<span class="tile-status">${status}</span>` : ''}
-          <div class="tile-title">${esc(b.title)}</div>
-          <div class="tile-author">${esc(b.author)}</div>
-        </div>
-        ${featured ? '<span class="tile-resume" aria-hidden="true">↗</span>' : ''}
-      </div>`;
-    el.addEventListener('mouseenter', ()=> setLibHue(b));
-    el.addEventListener('mouseleave', ()=>{ if(libFeatured) setLibHue(libFeatured); });
-    el.addEventListener('click', e => {
-      if(e.target.classList.contains('del')) return;
-      openReader(b.id);
+  function renderShelfStage(direction=0){
+    const sections = document.getElementById('libSections');
+    sections.querySelector('.shelf-stage')?.remove();
+    const book = libFeatured;
+    if(!book) return;
+    const index = libraryBooks.findIndex(item=>item.id === book.id);
+    const stage = document.createElement('section');
+    stage.className = 'shelf-stage';
+    stage.setAttribute('aria-label','当前书籍');
+    const quote = book.coverQuote?.text || book.autoQuote?.text;
+    const started = book.started || book.position != null || book.progress > 0;
+    const progress = Math.max(0,Math.min(100,Math.round((book.progress || 0)*100)));
+    const neighbor = direction=>{
+      if(libraryBooks.length < 2) return '<span></span>';
+      const target = libraryBooks[(index + direction + libraryBooks.length) % libraryBooks.length];
+      return `<button type="button" class="shelf-neighbor ${direction < 0 ? 'previous' : 'next'}" data-direction="${direction}" aria-label="选择${esc(target.title)}">${bookCover(target)}<span class="shelf-neighbor-title">${esc(target.title)}</span></button>`;
+    };
+    stage.innerHTML = `<blockquote class="shelf-quote" ${quote ? '' : 'hidden'} aria-live="polite"><div class="shelf-quote-line"><span aria-hidden="true">“</span><p>${esc(quote)}</p><span aria-hidden="true">”</span></div><cite>—— ${esc(book.author)}《${esc(book.title)}》</cite></blockquote>
+      ${neighbor(-1)}<div class="shelf-focus">${bookCover(book)}<div class="shelf-detail" aria-live="polite"><h2>${esc(book.title)}</h2><p class="shelf-author">${esc(book.author)}</p><div class="shelf-progress-label"><span class="shelf-chapter">${esc(book.chapter || (started ? '上次阅读位置' : '尚未开始'))}</span><span>${progress}%</span></div><div class="shelf-progress"><span style="width:${progress}%"></span></div><button type="button" class="shelf-read">${started ? '继续阅读' : '开始阅读'}<span aria-hidden="true">↗</span></button></div></div>${neighbor(1)}`;
+    sections.prepend(stage);
+    if(direction){
+      stage.style.setProperty('--shelf-entry',direction>0 ? '42px' : '-42px');
+      stage.querySelector('.shelf-focus').classList.add('shelf-entering');
+      stage.querySelector('.shelf-quote').classList.add('shelf-entering');
+    }
+    stage.querySelector('.shelf-read').onclick = ()=>openReader(book.id);
+    stage.querySelectorAll('[data-direction]').forEach(button=>button.onclick=()=>selectShelfBook(index + Number(button.dataset.direction)));
+    document.querySelectorAll('.shelf-select').forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.bookId === book.id)));
+    bindShelfSwipe(stage,index);
+    setLibHue(book);
+    prepareBookPresentation(book);
+  }
+  function selectShelfBook(index){
+    if(readerOpening || !libraryBooks.length) return;
+    const oldIndex = libraryBooks.findIndex(book=>book.id===libFeatured?.id);
+    libFeatured = libraryBooks[(index + libraryBooks.length) % libraryBooks.length];
+    renderShelfStage(index-oldIndex);
+  }
+  function bindShelfSwipe(stage,index){
+    if(libraryBooks.length < 2) return;
+    let start = null;
+    const focus = stage.querySelector('.shelf-focus');
+    stage.addEventListener('touchstart',event=>{
+      if(event.touches.length !== 1 || event.target.closest('button')) return;
+      start = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+      document.getElementById('shelfAtmosphere').classList.add('is-dragging');
+    },{passive:true});
+    stage.addEventListener('touchmove',event=>{
+      if(!start) return;
+      const dx = event.touches[0].clientX-start.x;
+      const dy = event.touches[0].clientY-start.y;
+      if(Math.abs(dy)>Math.abs(dx)) return;
+      const distance = Math.max(-stage.clientWidth,Math.min(stage.clientWidth,dx));
+      focus.style.transform = `translateX(${distance * .55}px)`;
+      const target = libraryBooks[(index + (dx<0 ? 1 : -1) + libraryBooks.length) % libraryBooks.length];
+      applyShelfPalette(target,Math.min(1,Math.abs(dx)/stage.clientWidth));
+      stage.querySelector('.shelf-quote').style.opacity = String(1-Math.min(1,Math.abs(dx)/150));
+      const incoming = stage.querySelector(dx<0 ? '.next' : '.previous');
+      incoming.style.transform = `translateX(${distance * .35}px) scale(${1+Math.min(.5,Math.abs(dx)/350)})`;
+      incoming.style.opacity = '.9';
+    },{passive:true});
+    stage.addEventListener('touchend',event=>{
+      if(!start) return;
+      const dx = event.changedTouches[0].clientX-start.x;
+      const dy = event.changedTouches[0].clientY-start.y;
+      start = null;
+      document.getElementById('shelfAtmosphere').classList.remove('is-dragging');
+      if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.3) selectShelfBook(index+(dx<0 ? 1 : -1));
+      else renderShelfStage();
+    },{passive:true});
+    stage.addEventListener('touchcancel',()=>{start=null;document.getElementById('shelfAtmosphere').classList.remove('is-dragging');renderShelfStage();},{passive:true});
+  }
+  function renderTile(book){
+    const item = document.createElement('div');
+    item.className = 'shelf-item';
+    item.innerHTML = `<button type="button" class="shelf-select" data-book-id="${esc(book.id)}" aria-pressed="false" aria-label="选择${esc(book.title)}">${bookCover(book)}<span class="shelf-item-meta"><strong class="shelf-item-title">${esc(book.title)}</strong><small>${esc(book.author)}</small><small>${book.started || book.position != null || book.progress > 0 ? `已读 ${Math.round((book.progress || 0)*100)}%` : '尚未开始'}</small></span></button><button type="button" class="shelf-delete" aria-label="删除${esc(book.title)}">×</button>`;
+    item.querySelector('.shelf-select').onclick=()=>selectShelfBook(libraryBooks.findIndex(candidate=>candidate.id===book.id));
+    item.querySelector('.shelf-delete').onclick=async()=>{
+      if(!confirm(`删除《${book.title}》及其阅读记录和封面摘句？`)) return;
+      await dbDelete(book.id);
+      await refreshLibrary(libFeatured && libFeatured.id);
+    };
+    return item;
+  }
+  function paletteFor(book){
+    const data = book.hueData;
+    if(data && data.palette) return data.palette;
+    if(data && data.hue != null) return [
+      `hsl(${data.hue},${(data.sat ?? .3)*100}%,25%)`,
+      `hsl(${data.hue},${(data.sat ?? .3)*65}%,16%)`
+    ];
+    return ['#544d40','#292c2c'];
+  }
+  function applyShelfPalette(book,amount=1){
+    const palette = paletteFor(book);
+    const previous = paletteFor(libFeatured || book);
+    ['--shelf-a','--shelf-b'].forEach((name,index)=>{
+      document.body.style.setProperty(name,amount === 1 ? palette[index] : `color-mix(in srgb,${palette[index]} ${Math.round(amount*100)}%,${previous[index]})`);
     });
-    el.querySelector('.del').addEventListener('click', async e => {
-      e.stopPropagation();
-      if(localStorage.getItem('echo-featured-book') === b.id) localStorage.removeItem('echo-featured-book');
-      await dbDelete(b.id);
-      refreshLibrary();
-    });
-    const featureButton = el.querySelector('.set-featured');
-    if(featureButton){
-      featureButton.addEventListener('click', e => {
-        e.stopPropagation();
-        localStorage.setItem('echo-featured-book', b.id);
-        libFeatured = b;
-        refreshLibrary();
-        showToast('已将《' + b.title + '》设为书架大图', true);
-      });
-    }
-    return el;
+    const data = book.hueData;
+    document.getElementById('libraryView').style.setProperty('--shelf-highlight',data && data.sat > .12 ? `hsl(${data.hue},35%,78%)` : '#d6d2c5');
+    setShelfBackdrop(book,amount);
   }
-
-  function renderAddTile(){
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = 'lib-add-tile';
-    el.innerHTML = `
-      <span class="lib-add-glow" aria-hidden="true"></span>
-      <span class="lib-add-plus" aria-hidden="true">＋</span>
-      <span class="lib-add-copy">
-        <strong>扩充你的书架</strong>
-        <small>导入 EPUB · PDF · PPTX · DOCX</small>
-      </span>`;
-    el.addEventListener('click', ()=>document.getElementById('fileInput').click());
-    return el;
-  }
-
-  function setLibHue(b){
-    if(b.hueData && b.hueData.hue != null){
-      libHue = b.hueData.hue;
-      libSat = Math.max(0.3, b.hueData.sat || 0.4) * 100;
-      libLight = Math.max(0.1, Math.min(0.25, b.hueData.light || 0.18)) * 100;
-    } else {
-      let h = 0; for(let i=0;i<(b.title||'').length;i++) h=(h*31+b.title.charCodeAt(i))%360;
-      libHue = h; libSat = 35; libLight = 10;
+  let backgroundBookId = null;
+  let backgroundLayer = 0;
+  function setShelfBackdrop(book,amount){
+    const layers = document.querySelectorAll('.shelf-image');
+    if(backgroundBookId !== book.id){
+      backgroundLayer = 1-backgroundLayer;
+      layers[backgroundLayer].style.backgroundImage = book.cover ? `url(${JSON.stringify(book.cover)})` : 'none';
+      backgroundBookId = book.id;
     }
+    layers[backgroundLayer].style.opacity = String(book.cover ? .72*amount : 0);
+    layers[1-backgroundLayer].style.opacity = String(.72*(1-amount));
+  }
+  function setLibHue(book){
+    libHue = book.hueData?.hue ?? 30;
+    libSat = (book.hueData?.sat ?? .12)*100;
+    libLight = 12;
+    applyShelfPalette(book);
+    if(!bgAnimOn) drawBg();
   }
   function placeholderBg(t){let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%360;return `linear-gradient(135deg,hsl(${h},35%,22%),hsl(${(h+40)%360},35%,14%))`}
   function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
@@ -1778,11 +2069,17 @@ if(typeof pdfjsLib !== 'undefined')
   //  阅读器 — 统一入口
   // ============================================================
   async function openReader(bookId){
+    if(readerOpening || readerClosing) return;
+    readerOpening = true;
+    libraryScrollTop = document.getElementById('libraryView').scrollTop;
     clearTimeout(readerCleanupTimer);
     readerCleanupTimer = null;
     releaseReaderResources();
-    const stored = await dbGet(bookId);
-    if(!stored) return;
+    let stored;
+    try{stored = await dbGet(bookId);}
+    catch(error){readerOpening=false;showToast('读取书籍失败，请重试');return;}
+    if(!stored){ readerOpening = false; return; }
+    document.body.classList.add('reader-opening');
     readerState.bookId = bookId;
     readerState.type = stored.type;
     syncTypographyControls();
@@ -1797,7 +2094,7 @@ if(typeof pdfjsLib !== 'undefined')
       // 设置背景色相为该书封面的主色调（Folia 风格）
       if(stored.hueData && stored.hueData.hue != null){
         bookHue = stored.hueData.hue;
-        bookSat = Math.max(0.3, stored.hueData.sat || 0.4);
+        bookSat = stored.hueData.sat ?? 0.4;
         bookLight = Math.max(0.18, Math.min(0.42, stored.hueData.light || 0.3));
         hueTarget = bookHue;
         console.log('[bg] book hue=' + bookHue + ' sat=' + bookSat + ' light=' + bookLight);
@@ -1815,7 +2112,10 @@ if(typeof pdfjsLib !== 'undefined')
       // 字号控件对所有格式可见（PDF 用作缩放）
       updateFontSizeDisplay();
       syncTypographyControls();
+      await dbUpdate(bookId,{lastReadAt:Date.now(),started:true});
     }catch(e){
+      readerOpening = false;
+      document.body.classList.remove('reader-opening');
       showToast('打开失败：' + (e.message||''));
       console.error('[reader]', e);
       hideLoading();
@@ -1827,7 +2127,10 @@ if(typeof pdfjsLib !== 'undefined')
       return;
     }
     hideLoading();
+    readerOpening = false;
+    document.body.classList.remove('reader-opening');
     if(readerState.bookId !== bookId) return;
+    dismissCoverQuote();
     // 内容就绪后再开始入场过渡，避免加载遮罩把动画完全挡住。
     void rv.offsetWidth;
     rv.classList.add('active');
@@ -1875,48 +2178,134 @@ if(typeof pdfjsLib !== 'undefined')
   }
 
   async function openEpub(stored){
-    document.getElementById('epubViewer').style.display = '';
-    document.getElementById('epubViewer').innerHTML = '';
-    const copy = stored.data.slice(0);
-    readerState.epubBook = ePub(copy);
-    readerState.epubRendition = readerState.epubBook.renderTo('epubViewer',{
+    let resumePosition = stored.position;
+    let restoring = true;
+    const viewer = document.getElementById('epubViewer');
+    viewer.style.display = '';
+    viewer.innerHTML = '';
+    const book = ePub(stored.data.slice(0));
+    const rendition = book.renderTo('epubViewer',{
       flow: readerState.pageMode === 'vertical' ? 'scrolled-doc' : 'paginated',
-      width:'100%', height:'100%', spread:'none',
-      allowScriptedContent: true
+      width:'100%', height:'100%', spread:'none', allowScriptedContent:true
     });
-    // 注册全部风格
-    for(const tk of ['dark','light','sepia','night']){
-      readerState.epubRendition.themes.register(tk, getEpubThemeRules(THEMES[tk]));
+    readerState.epubBook = book;
+    readerState.epubRendition = rendition;
+    for(const theme of ['dark','light','sepia','night']){
+      rendition.themes.register(theme,getEpubThemeRules(THEMES[theme]));
     }
-    readerState.epubRendition.themes.select(currentTheme);
-    readerState.epubRendition.display(stored.position || undefined);
-    readerState.epubRendition.on('rendered',(s,view)=>{
-      try{
-        const d = view.document;
-        if(d){
-          applyEpubFrameTheme(d);
-          if(!d.documentElement.__swipeBound){
-            d.documentElement.__swipeBound = true;
-            bindSwipe(d.documentElement, null);
-            bindWheel(d.documentElement);
-          }
-        }
-      }catch(e){}
-    });
-    readerState.epubRendition.on('relocated', async loc=>{
-      if(!loc||!loc.start) return;
-      const pct = loc.start.percentage || 0;
-      document.getElementById('progressFill').style.width = (pct*100)+'%';
-      document.getElementById('progressText').textContent = Math.round(pct*100)+'%';
-      const section = readerState.epubBook.spine.get(loc.start.href);
-      if(section && section.label) document.getElementById('readerChapter').textContent = section.label;
-      stored.progress = pct; stored.position = loc.start.cfi;
-      await dbPut(stored);
-    });
-    const nav = await readerState.epubBook.loaded.navigation;
-    renderTOC(nav.toc, (item)=>{ readerState.epubRendition.display(item.href); });
+    rendition.themes.select(currentTheme);
+    const nav = await book.loaded.navigation;
+    renderTOC(nav.toc,item=>rendition.display(item.href).catch(()=>showToast('章节打开失败')));
     document.getElementById('tocTitle').textContent = '目录';
+    rendition.on('rendered',(section,view)=>{
+      const doc = view.document;
+      if(!doc) return;
+      applyEpubFrameTheme(doc);
+      if(!doc.documentElement.__swipeBound){
+        doc.documentElement.__swipeBound = true;
+        bindSwipe(doc.documentElement,null);
+        bindWheel(doc.documentElement);
+      }
+    });
+    rendition.on('selected',(cfi,contents)=>{
+      if(readerState.epubRendition !== rendition || readerClosing) return;
+      const selection = contents.window.getSelection();
+      offerCoverQuote(selection ? selection.toString() : '',cfi);
+    });
+    const updateLocation = loc=>{
+      if(restoring || readerState.epubRendition !== rendition || readerClosing || !loc?.start) return;
+      if(!readerOpening && !document.getElementById('readerView').classList.contains('active')) return;
+      const section = book.spine.get(loc.start.href);
+      const percentage = book.locations.length()
+        ? book.locations.percentageFromCfi(loc.start.cfi)
+        : (section ? (section.index + ((loc.start.displayed?.page || 1)-1)/Math.max(1,loc.start.displayed?.total || 1)) / Math.max(1,book.spine.length) : 0);
+      const progress = Number.isFinite(percentage) ? percentage : 0;
+      document.getElementById('progressFill').style.width = (progress*100)+'%';
+      document.getElementById('progressText').textContent = Math.round(progress*100)+'%';
+      let chapter = '';
+      const findChapter = items=>{
+        for(const item of items){
+          const [href,fragment] = item.href.split('#');
+          if(href === loc.start.href.split('#')[0]){
+            if(!fragment) chapter = item.label;
+            else{
+              const content = rendition.getContents().find(content=>content.sectionIndex === section?.index);
+              const heading = content?.document.getElementById(decodeURIComponent(fragment));
+              if(heading && new ePub.CFI().compare(content.cfiFromNode(heading),loc.start.cfi) <= 0) chapter = item.label;
+            }
+          }
+          if(item.subitems) findChapter(item.subitems);
+        }
+      };
+      findChapter(nav.toc);
+      document.getElementById('readerChapter').textContent = chapter || (section ? '第 '+(section.index+1)+' 节' : '正文');
+      stored.progress = progress;
+      stored.position = loc.start.cfi;
+      saveReadingProgress(stored);
+    };
+    rendition.on('relocated',updateLocation);
+    await book.ready;
+    const rendered = new Promise(resolve=>rendition.once('rendered',resolve));
+    const located = new Promise(resolve=>rendition.once('relocated',resolve));
+    try{
+      await rendition.display(resumePosition || undefined);
+    }catch(error){
+      if(!resumePosition) throw error;
+      resumePosition = null;
+      await rendition.display();
+      showToast('上次位置已失效，已打开书籍开头');
+    }
+    await rendered;
+    await located;
+    // 主题样式由内容钩子注入，排版稳定后再按 CFI 定位，避免恢复到章节开头。
+    const contents = rendition.getContents();
+    await Promise.all(contents.map(content=>content.document.fonts.ready));
+    if(resumePosition){
+      const relocated = new Promise(resolve=>rendition.once('relocated',resolve));
+      await rendition.display(resumePosition);
+      await relocated;
+    }
+    restoring = false;
+    updateLocation(rendition.currentLocation());
+    book.locations.generate(1200).then(()=>{
+      if(readerState.epubRendition === rendition && !readerClosing) updateLocation(rendition.currentLocation());
+    }).catch(()=>{});
   }
+
+  function dismissCoverQuote(){
+    selectedQuote = null;
+    document.getElementById('quoteAction').hidden = true;
+  }
+  function offerCoverQuote(text,position){
+    const normalized = text.replace(/\s+/g,' ').trim();
+    if(!normalized){dismissCoverQuote();return;}
+    if(normalized.length > 120){showToast('封面摘句请控制在 120 字以内');dismissCoverQuote();return;}
+    selectedQuote = {bookId:readerState.bookId,text:normalized,position};
+    document.getElementById('quoteSelectionText').textContent = normalized;
+    document.getElementById('quoteAction').hidden = false;
+    showUI();
+  }
+  document.getElementById('btnSaveQuote').addEventListener('pointerdown',event=>event.preventDefault());
+  document.getElementById('btnSaveQuote').addEventListener('click',async()=>{
+    if(!selectedQuote) return;
+    const quote = selectedQuote;
+    const button = document.getElementById('btnSaveQuote');
+    button.disabled = true;
+    try{
+      await dbUpdate(quote.bookId,{coverQuote:{text:quote.text,position:quote.position,savedAt:Date.now()}});
+      if(selectedQuote === quote) dismissCoverQuote();
+      showToast('已设为封面摘句',true);
+    }catch(error){showToast('摘句保存失败，请重试');}
+    finally{button.disabled = false;}
+  });
+  document.getElementById('btnCancelQuote').addEventListener('click',dismissCoverQuote);
+  document.getElementById('slideViewer').addEventListener('pointerup',()=>{
+    if(readerState.type !== 'pdf' || !readerState.pdfTextMode) return;
+    const selection = window.getSelection();
+    if(selection && !selection.isCollapsed && document.getElementById('slideViewer').contains(selection.anchorNode)){
+      offerCoverQuote(selection.toString(),readerState.pdfPage);
+    }
+  });
 
   // ---- PDF ----
   async function openPdf(stored){
@@ -1986,7 +2375,7 @@ if(typeof pdfjsLib !== 'undefined')
     document.getElementById('readerChapter').textContent = '第 ' + readerState.pdfPage + ' 页';
     stored.progress = pct;
     stored.position = readerState.pdfPage;
-    dbPut(stored);
+    saveReadingProgress(stored);
   }
 
   async function renderPdfPage(stored){
@@ -2025,7 +2414,7 @@ if(typeof pdfjsLib !== 'undefined')
     document.getElementById('pageText').textContent = readerState.pdfPage + ' / ' + total;
     document.getElementById('readerChapter').textContent = '第 ' + readerState.pdfPage + ' 页';
     stored.progress = pct; stored.position = readerState.pdfPage;
-    await dbPut(stored);
+    await saveReadingProgress(stored);
   }
 
   function renderPdfTOC(stored){
@@ -2065,7 +2454,7 @@ if(typeof pdfjsLib !== 'undefined')
         renderPptxSlide(texts, i, readerState.pptxSlides.length);
         stored.progress = (i+1)/readerState.pptxSlides.length;
         stored.position = i;
-        await dbPut(stored);
+        await saveReadingProgress(stored);
         document.getElementById('tocPanel').classList.remove('open');
         openPptx_updateTOC(stored);
       });
@@ -2075,7 +2464,7 @@ if(typeof pdfjsLib !== 'undefined')
     // 保存进度
     stored.progress = (readerState.pptxSlide+1)/readerState.pptxSlides.length;
     stored.position = readerState.pptxSlide;
-    await dbPut(stored);
+    await saveReadingProgress(stored);
   }
   function openPptx_updateTOC(stored){
     const list = document.getElementById('tocList');
@@ -2114,7 +2503,7 @@ if(typeof pdfjsLib !== 'undefined')
     } else if(s.type === 'pptx' && s.pptxSlide < s.pptxSlides.length - 1){
       s.pptxSlide++;
       renderPptxSlide(s.pptxSlides[s.pptxSlide], s.pptxSlide, s.pptxSlides.length);
-      const stored = await dbGet(s.bookId); stored.position = s.pptxSlide; stored.progress = (s.pptxSlide+1)/s.pptxSlides.length; await dbPut(stored);
+      const stored = await dbGet(s.bookId); stored.position = s.pptxSlide; stored.progress = (s.pptxSlide+1)/s.pptxSlides.length; await saveReadingProgress(stored);
       openPptx_updateTOC(stored);
       animatePageTurn('next');
     }
@@ -2131,16 +2520,20 @@ if(typeof pdfjsLib !== 'undefined')
     } else if(s.type === 'pptx' && s.pptxSlide > 0){
       s.pptxSlide--;
       renderPptxSlide(s.pptxSlides[s.pptxSlide], s.pptxSlide, s.pptxSlides.length);
-      const stored = await dbGet(s.bookId); stored.position = s.pptxSlide; stored.progress = (s.pptxSlide+1)/s.pptxSlides.length; await dbPut(stored);
+      const stored = await dbGet(s.bookId); stored.position = s.pptxSlide; stored.progress = (s.pptxSlide+1)/s.pptxSlides.length; await saveReadingProgress(stored);
       openPptx_updateTOC(stored);
       animatePageTurn('prev');
     }
     showUI();
   }
 
-  function closeReader(){
+  async function closeReader(){
     const rv = document.getElementById('readerView');
-    if(!rv.classList.contains('active')) return;
+    if(!rv.classList.contains('active') || readerClosing) return;
+    readerClosing = true;
+    const bookId = readerState.bookId;
+    dismissCoverQuote();
+    await Promise.allSettled([...pendingReadingSaves]);
     clearTimeout(hideTimer);
     rv.classList.remove('active');
     rv.setAttribute('aria-hidden', 'true');
@@ -2149,7 +2542,11 @@ if(typeof pdfjsLib !== 'undefined')
     document.body.classList.remove('reader-open');
     libHue = null;
     tileIndex = 0;
-    refreshLibrary();
+    try{
+      await refreshLibrary(bookId);
+      document.getElementById('libraryView').scrollTop = libraryScrollTop;
+    }catch(error){showToast('书架刷新失败，请重新打开应用');}
+    finally{readerClosing = false;}
     setZoomable(false);
     // 过渡期间保留阅读内容，淡出结束后再释放 EPUB/PDF 资源。
     clearTimeout(readerCleanupTimer);
@@ -2621,7 +3018,7 @@ if(typeof pdfjsLib !== 'undefined')
     } else if(s.type === 'pptx' && s.pptxSlides.length){
       s.pptxSlide = Math.max(0, Math.min(s.pptxSlides.length-1, Math.floor(pct * s.pptxSlides.length)));
       renderPptxSlide(s.pptxSlides[s.pptxSlide], s.pptxSlide, s.pptxSlides.length);
-      stored.position = s.pptxSlide; stored.progress = (s.pptxSlide+1)/s.pptxSlides.length; await dbPut(stored);
+      stored.position = s.pptxSlide; stored.progress = (s.pptxSlide+1)/s.pptxSlides.length; await saveReadingProgress(stored);
       openPptx_updateTOC(stored);
     }
   });
@@ -2705,7 +3102,8 @@ if(typeof pdfjsLib !== 'undefined')
     if(readerState.type === 'epub' && readerState.epubRendition &&
       typeof readerState.epubRendition.flow === 'function'){
       try{
-        readerState.epubRendition.flow(readerState.pageMode === 'vertical' ? 'scrolled-doc' : 'paginated');
+        const flow = readerState.pageMode === 'vertical' ? 'scrolled-doc' : 'paginated';
+        if(readerState.epubRendition.settings.flow !== flow) readerState.epubRendition.flow(flow);
       }catch(e){}
     }
   }
@@ -2807,6 +3205,8 @@ if(typeof pdfjsLib !== 'undefined')
     }, {passive:true});
     el.addEventListener('pointerup', e => {
       if(e.pointerType !== 'touch') return;
+      const selection = el.ownerDocument.getSelection();
+      if(selection && !selection.isCollapsed) return;
       if(id!==null && e.pointerId!==id) return; id=null;
       const dx=e.clientX-sx, dy=e.clientY-sy, dt=Date.now()-st;
       if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5){
