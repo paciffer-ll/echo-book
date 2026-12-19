@@ -1,9 +1,9 @@
 {
   "name": "Echo Books — 沉浸式阅读",
   "short_name": "Echo Books",
-  "description": "支持 EPUB / PDF / PPTX 的沉浸式阅读器",
+  "description": "支持 EPUB / PDF / PPTX / DOCX 的沉浸式阅读器",
   "version": "1.1.0",
-  "build": 24,
+  "build": 26,
   "start_url": "echo-books.html",
   "display": "standalone",
   "orientation": "any",
